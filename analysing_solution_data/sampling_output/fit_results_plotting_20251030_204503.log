@@ -1,0 +1,42 @@
+2025-10-30 20:45:03,762 - fit_results_plotting - INFO - ============================================================
+2025-10-30 20:45:03,763 - fit_results_plotting - INFO - TRIR Analysis - fit_results_plotting
+2025-10-30 20:45:03,763 - fit_results_plotting - INFO - Log file: C:\Users\moham\OneDrive - epfl.ch\TRIR_Analysis\analysing_solution_data\sampling_output\fit_results_plotting_20251030_204503.log
+2025-10-30 20:45:03,763 - fit_results_plotting - INFO - ============================================================
+2025-10-30 20:45:03,987 - fit_results_plotting - INFO - Filtering data with χ² < 0.6709845772451296
+2025-10-30 20:45:03,988 - fit_results_plotting - INFO - Available columns: ['k1', ' k2', ' k3', ' k_2', ' chi_squared']
+2025-10-30 20:45:04,390 - fit_results_plotting - INFO - Statistics for Difference in Energy between S1 and P (meV) with χ² < 0.6709845772451296 (χ² < 0.6709845772451296):
+2025-10-30 20:45:04,390 - fit_results_plotting - INFO -   Mean: 71.12619422582837
+2025-10-30 20:45:04,390 - fit_results_plotting - INFO -   Std:  21.950029625801335
+2025-10-30 20:45:04,391 - fit_results_plotting - INFO -   Count: 1534
+2025-10-30 20:45:04,511 - fit_results_plotting - INFO - Statistics for S1->GS time constant (s) with χ² < 0.6709845772451296 (χ² < 0.6709845772451296):
+2025-10-30 20:45:04,511 - fit_results_plotting - INFO -   Mean: 1203.7448687564945
+2025-10-30 20:45:04,511 - fit_results_plotting - INFO -   Std:  1240.005919834358
+2025-10-30 20:45:04,512 - fit_results_plotting - INFO -   Count: 1534
+2025-10-30 20:45:04,645 - fit_results_plotting - INFO - Statistics for S1->GS time constant (s) with χ² < 20 (χ² < 20):
+2025-10-30 20:45:04,646 - fit_results_plotting - INFO -   Mean: 1527.6688544051297
+2025-10-30 20:45:04,646 - fit_results_plotting - INFO -   Std:  2330.9645068862355
+2025-10-30 20:45:04,646 - fit_results_plotting - INFO -   Count: 189799
+2025-10-30 20:45:06,350 - fit_results_plotting - INFO - Statistics for S1->P time constant (s) with χ² < 0.6709845772451296 (χ² < 0.6709845772451296):
+2025-10-30 20:45:06,351 - fit_results_plotting - INFO -   Mean: 4.3525641544151314
+2025-10-30 20:45:06,351 - fit_results_plotting - INFO -   Std:  0.9757944529226195
+2025-10-30 20:45:06,351 - fit_results_plotting - INFO -   Count: 1534
+2025-10-30 20:45:06,437 - fit_results_plotting - INFO - Statistics for S1->P time constant (s) with χ² < 20 (χ² < 20):
+2025-10-30 20:45:06,438 - fit_results_plotting - INFO -   Mean: 15.634267344264702
+2025-10-30 20:45:06,438 - fit_results_plotting - INFO -   Std:  26.000690398906862
+2025-10-30 20:45:06,438 - fit_results_plotting - INFO -   Count: 189799
+2025-10-30 20:45:08,314 - fit_results_plotting - INFO - Statistics for P->S1 time constant (s) with χ² < 0.6709845772451296 (χ² < 0.6709845772451296):
+2025-10-30 20:45:08,314 - fit_results_plotting - INFO -   Mean: 81.16893482066038
+2025-10-30 20:45:08,314 - fit_results_plotting - INFO -   Std:  47.48921850008671
+2025-10-30 20:45:08,314 - fit_results_plotting - INFO -   Count: 1534
+2025-10-30 20:45:08,409 - fit_results_plotting - INFO - Statistics for P->S1 time constant (s) with χ² < 20 (χ² < 20):
+2025-10-30 20:45:08,409 - fit_results_plotting - INFO -   Mean: 38.4758509597439
+2025-10-30 20:45:08,410 - fit_results_plotting - INFO -   Std:  48.95307001422223
+2025-10-30 20:45:08,410 - fit_results_plotting - INFO -   Count: 189799
+2025-10-30 20:45:10,180 - fit_results_plotting - INFO - Statistics for P->GS time constant (s) with χ² < 0.6709845772451296 (χ² < 0.6709845772451296):
+2025-10-30 20:45:10,180 - fit_results_plotting - INFO -   Mean: 1048.096664740239
+2025-10-30 20:45:10,180 - fit_results_plotting - INFO -   Std:  816.642676896972
+2025-10-30 20:45:10,181 - fit_results_plotting - INFO -   Count: 1534
+2025-10-30 20:45:10,286 - fit_results_plotting - INFO - Statistics for P->GS time constant (s) with χ² < 20 (χ² < 20):
+2025-10-30 20:45:10,287 - fit_results_plotting - INFO -   Mean: 2188.482768091892
+2025-10-30 20:45:10,287 - fit_results_plotting - INFO -   Std:  2726.810665515026
+2025-10-30 20:45:10,287 - fit_results_plotting - INFO -   Count: 189799

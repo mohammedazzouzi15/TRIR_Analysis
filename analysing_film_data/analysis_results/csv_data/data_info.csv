@@ -1,0 +1,7 @@
+Property,Value
+Original_Data_File,IDTBT_HMW_film_bckg_sub.csv
+Data_Shape,47 x 251
+Time_Range_ps,0.00 to 3000.00
+Wavelength_Range_cm_inv,1250.3 to 1647.7
+Max_Signal,5.400000e-01
+Min_Signal,-2.100000e-01
