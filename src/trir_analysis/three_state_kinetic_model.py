@@ -741,7 +741,7 @@ class ThreeStateKineticModel:
         if save_path:
             figure_name = os.path.splitext(os.path.basename(save_path))[0]
 
-        fig, axes = plt.subplots(2, 2, figsize=(15, 10))
+        fig, axes = plt.subplots(2, 2, figsize=(15, 10), dpi=300)
 
         # Plot 1: Population dynamics
         ax = axes[0, 0]
@@ -776,16 +776,63 @@ class ThreeStateKineticModel:
             label="Polaron",
             linewidth=2,
         )
-        ax.set_xlabel("Time Delay (ps)")
-        ax.set_ylabel("Population")
-        ax.set_title("Population Dynamics")
-        ax.legend()
-        ax.grid(True, alpha=0.3)
+        ax.set_xlabel("Time Delay (ps)", fontsize=14, fontweight='bold')
+        ax.set_ylabel("Population", fontsize=14, fontweight='bold')
+        ax.set_title("Population Dynamics", fontsize=14, fontweight='bold')
+        ax.tick_params(axis='both', which='major', labelsize=12)
+        ax.legend(fontsize=11, frameon=True, shadow=True)
+        ax.grid(True, alpha=0.3, linestyle='--')
         ax.set_xscale("symlog")
+        # Add panel label (a)
+        ax.text(-0.08, 1.05, '(a)', transform=ax.transAxes,
+                fontsize=18, fontweight='bold', va='top', ha='right')
 
-        # Plot 2: Spectral amplitudes table
+        # Plot 2: Rate constants table and spectral amplitudes
         ax = axes[0, 1]
         ax.axis("off")  # Turn off axis
+
+        # Add panel label (b)
+        ax.text(-0.05, 1.05, '(b)', transform=ax.transAxes,
+                fontsize=18, fontweight='bold', va='top', ha='right')
+
+        # Create rate constants table at top
+        k_1 = self.fitted_params["k_1"]
+        k2 = self.fitted_params["k2"]
+        k3 = self.fitted_params["k3"]
+        k_2 = self.fitted_params["k_2"]
+        
+        rate_table_data = [
+            ["k₁ (EX→GS)", f"{k_1:.4f} ps⁻¹", f"{1/k_1:.2f} ps"],
+            ["k₂ (EX→P)", f"{k2:.4f} ps⁻¹", f"{1/k2:.2f} ps"],
+            ["k₃ (P→EX)", f"{k3:.4f} ps⁻¹", f"{1/k3:.2f} ps"],
+            ["k₋₂ (P→GS)", f"{k_2:.4f} ps⁻¹", f"{1/k_2:.2f} ps"],
+        ]
+        
+        rate_headers = ["Rate Constant", "Value", "Lifetime"]
+        
+        # Create rate constants table
+        rate_table = ax.table(
+            cellText=rate_table_data,
+            colLabels=rate_headers,
+            cellLoc="center",
+            loc="upper center",
+            bbox=[0, 0.7, 1, 0.28],
+        )
+        
+        rate_table.auto_set_font_size(False)
+        rate_table.set_fontsize(11)
+        rate_table.scale(1, 2)
+        
+        # Style header row for rate constants
+        for i in range(len(rate_headers)):
+            rate_table[(0, i)].set_facecolor("#B0C4DE")
+            rate_table[(0, i)].set_text_props(weight="bold", fontsize=12)
+        
+        # Color code the rate constant rows
+        colors_rates = ["#FFE4E1", "#E0FFFF", "#F0FFF0", "#FFF8DC"]
+        for i in range(1, len(rate_table_data) + 1):
+            for j in range(len(rate_headers)):
+                rate_table[(i, j)].set_facecolor(colors_rates[i-1])
 
         # Create table data for fitted amplitudes
         amplitudes = self.fitted_params["amplitudes"]
@@ -818,13 +865,13 @@ class ThreeStateKineticModel:
                 [f"{wavelength:.0f}", f"{amp_gs:.4f}", f"{amp_ex:.4f}", f"{amp_p:.4f}"]
             )
 
-        # Create table
+        # Create amplitudes table below rate constants
         table = ax.table(
             cellText=table_data,
             colLabels=headers,
             cellLoc="center",
-            loc="center",
-            bbox=[0, 0, 1, 1],
+            loc="lower center",
+            bbox=[0, 0, 1, 0.65],
         )
 
         # Style the table
@@ -843,7 +890,7 @@ class ThreeStateKineticModel:
             table[(i, 2)].set_facecolor("#E0FFFF")  # Light cyan for A_EX
             table[(i, 3)].set_facecolor("#F0FFF0")  # Light green for A_P
 
-        ax.set_title("Fitted Spectral Amplitudes", fontweight="bold", pad=20)
+        #ax.set_title("Fitted Spectral Amplitudes", fontweight="bold", pad=20)
 
         # Plot 3: Kinetic traces comparison
         ax = axes[1, 0]
@@ -885,12 +932,16 @@ class ThreeStateKineticModel:
             kinetic_csv_data, figure_name, "Kinetic_Traces_Comparison"
         )
 
-        ax.set_xlabel("Time Delay (ps)")
-        ax.set_ylabel("ΔOD")
-        ax.set_title("Kinetic Traces: Experiment vs Fit")
-        ax.legend()
-        ax.grid(True, alpha=0.3)
+        ax.set_xlabel("Time Delay (ps)", fontsize=14, fontweight='bold')
+        ax.set_ylabel("ΔOD", fontsize=14, fontweight='bold')
+        ax.set_title("Kinetic Traces: Experiment vs Fit", fontsize=14, fontweight='bold')
+        ax.tick_params(axis='both', which='major', labelsize=12)
+        ax.legend(fontsize=10, frameon=True, shadow=True)
+        ax.grid(True, alpha=0.3, linestyle='--')
         ax.set_xscale("symlog")
+        # Add panel label (c)
+        ax.text(-0.08, 1.05, '(c)', transform=ax.transAxes,
+                fontsize=18, fontweight='bold', va='top', ha='right')
 
         # Plot 4: Inferred state IR spectra
         ax = axes[1, 1]
@@ -933,19 +984,57 @@ class ThreeStateKineticModel:
             state_spectra_csv_data, figure_name, "Inferred_State_IR_Spectra"
         )
 
-        ax.plot(wavelengths_array, gs_IR, label="Ground State", color="blue", alpha=0.7)
-        ax.plot(wavelengths_array, ex_IR, label="Excited State", color="red", alpha=0.7)
-        ax.plot(wavelengths_array, p_IR, label="Polaron", color="green", alpha=0.7)
-        ax.legend(loc="upper right", fontsize=8)
-        ax.set_xlabel("wavelength (cm⁻¹)")
-        ax.set_ylabel("ΔOD")
-        ax.set_title("Inferred State IR Spectra")
+        ax.plot(wavelengths_array, gs_IR, label="Ground State", color="blue", alpha=0.7, linewidth=2)
+        ax.plot(wavelengths_array, ex_IR, label="Excited State", color="red", alpha=0.7, linewidth=2)
+        ax.plot(wavelengths_array, p_IR, label="Polaron", color="green", alpha=0.7, linewidth=2)
+        ax.legend(loc="upper right", fontsize=11, frameon=True, shadow=True)
+        ax.set_xlabel("wavelength (cm⁻¹)", fontsize=14, fontweight='bold')
+        ax.set_ylabel("ΔOD", fontsize=14, fontweight='bold')
+        ax.set_title("Inferred State IR Spectra", fontsize=14, fontweight='bold')
+        ax.tick_params(axis='both', which='major', labelsize=12)
+        ax.grid(True, alpha=0.3, linestyle='--')
+        # Add panel label (d)
+        ax.text(-0.08, 1.05, '(d)', transform=ax.transAxes,
+                fontsize=18, fontweight='bold', va='top', ha='right')
+
+        # Add comprehensive figure caption
+        # caption_text = (
+        #     f"Three-state kinetic model fitting results for transient IR spectroscopy. "
+        #     f"(a) Population dynamics of the three states (Ground State, Exciton, and Polaron) as a function of time delay. "
+        #     f"(b) Top: Fitted rate constants with corresponding lifetimes for all transitions (k₁: EX→GS, k₂: EX→P, k₃: P→EX, k₋₂: P→GS). "
+        #     f"Bottom: Selected spectral amplitudes (A_GS, A_EX, A_P) at representative wavelengths. "
+        #     f"(c) Comparison of experimental kinetic traces (markers) and fitted model (solid lines) at selected wavelengths, "
+        #     f"demonstrating the quality of the fit across the spectral range. "
+        #     f"(d) Inferred IR absorption spectra for each state, reconstructed from the fitted spectral amplitudes using Gaussian smoothing (σ = 5 cm⁻¹). "
+        #     f"The model describes photoexcitation dynamics: EX ⇄ P ⇄ GS."
+        # )
+        
+        # Add caption below the figure
+        fig.text(0.5, -0.02, caption_text, ha='center', fontsize=10, 
+                 wrap=True, style='italic', multialignment='left')
 
         plt.tight_layout()
+        # Adjust layout to accommodate caption
+        plt.subplots_adjust(bottom=0.08)
 
         if save_path:
             plt.savefig(save_path, dpi=300, bbox_inches="tight")
             print(f"Figure saved to: {save_path}")
+            
+            # Also save caption as a separate text file
+            caption_file = save_path.replace('.png', '_caption.txt').replace('.pdf', '_caption.txt')
+            with open(caption_file, 'w', encoding='utf-8') as f:
+                f.write("Figure Caption:\n")
+                f.write("=" * 80 + "\n\n")
+                f.write(caption_text)
+                f.write("\n\n" + "=" * 80 + "\n")
+                f.write(f"\nFitted Rate Constants:\n")
+                f.write(f"  k₁ (EX→GS): {self.fitted_params['k_1']:.4f} ps⁻¹ (τ = {1/self.fitted_params['k_1']:.2f} ps)\n")
+                f.write(f"  k₂ (EX→P):  {self.fitted_params['k2']:.4f} ps⁻¹ (τ = {1/self.fitted_params['k2']:.2f} ps)\n")
+                f.write(f"  k₃ (P→EX):  {self.fitted_params['k3']:.4f} ps⁻¹ (τ = {1/self.fitted_params['k3']:.2f} ps)\n")
+                f.write(f"  k₋₂ (P→GS): {self.fitted_params['k_2']:.4f} ps⁻¹ (τ = {1/self.fitted_params['k_2']:.2f} ps)\n")
+                f.write(f"\nChi-squared: {self.fitted_params['chi_squared']:.4e}\n")
+            print(f"Caption saved to: {caption_file}")
 
         # plt.show()
 

@@ -1,0 +1,14 @@
+Figure Caption:
+================================================================================
+
+Three-state kinetic model fitting results for transient IR spectroscopy. (a) Population dynamics of the three states (Ground State, Exciton, and Polaron) as a function of time delay. (b) Top: Fitted rate constants with corresponding lifetimes for all transitions (k₁: EX→GS, k₂: EX→P, k₃: P→EX, k₋₂: P→GS). Bottom: Selected spectral amplitudes (A_GS, A_EX, A_P) at representative wavelengths. (c) Comparison of experimental kinetic traces (markers) and fitted model (solid lines) at selected wavelengths, demonstrating the quality of the fit across the spectral range. (d) Inferred IR absorption spectra for each state, reconstructed from the fitted spectral amplitudes using Gaussian smoothing (σ = 5 cm⁻¹). The model describes photoexcitation dynamics: EX ⇄ P ⇄ GS.
+
+================================================================================
+
+Fitted Rate Constants:
+  k₁ (EX→GS): 0.0002 ps⁻¹ (τ = 5994.84 ps)
+  k₂ (EX→P):  0.3594 ps⁻¹ (τ = 2.78 ps)
+  k₃ (P→EX):  0.0116 ps⁻¹ (τ = 85.95 ps)
+  k₋₂ (P→GS): 0.0022 ps⁻¹ (τ = 464.16 ps)
+
+Chi-squared: 1.2437e-01

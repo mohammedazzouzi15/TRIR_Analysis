@@ -2,11 +2,11 @@ Property,Value
 Model_Type,Three-State Kinetic Model
 Fit_Success,True
 Analysis_Folder,analysis_results
-Chi_Squared,1.347071e-01
-k_minus1_ps_inv,0.000333
-k2_ps_inv,0.250000
-k3_ps_inv,0.050000
-tau_EX_to_GS_ps,3003.00
-tau_EX_to_P_ps,4.00
-tau_P_to_GS_ps,20.00
-Branching_Ratio_EX_to_P,0.9987
+Chi_Squared,1.243713e-01
+k_minus1_ps_inv,0.000167
+k2_ps_inv,0.359381
+k3_ps_inv,0.011635
+tau_EX_to_GS_ps,5994.84
+tau_EX_to_P_ps,2.78
+tau_P_to_GS_ps,85.95
+Branching_Ratio_EX_to_P,0.9995

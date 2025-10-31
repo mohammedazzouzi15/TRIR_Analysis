@@ -1,9 +1,21 @@
-
 import numpy as np
 import matplotlib.pyplot as plt
 import pandas as pd
 import os
 import logging
+
+# Set global font sizes for all plots
+plt.rcParams.update(
+    {
+        "font.size": 14,  # Default text size
+        "axes.labelsize": 16,  # Axis labels
+        "axes.titlesize": 18,  # Subplot titles
+        "xtick.labelsize": 14,  # X-axis tick labels
+        "ytick.labelsize": 14,  # Y-axis tick labels
+        "legend.fontsize": 12,  # Legend text
+        "figure.titlesize": 20,  # Figure title
+    }
+)
 
 logger = logging.getLogger(__name__)
 
@@ -207,8 +219,12 @@ def plot_transient_ir_spectra(
                 w_idx = np.argmin(np.abs(wavelengths - peak))
                 actual_wavelength = wavelengths[w_idx]
 
-                max_yvalue = np.max(data_matrix[:, range_mask])
-                min_yvalue = np.min(data_matrix[:, range_mask])
+                max_yvalue = np.max(
+                    [data_matrix[i, range_mask] for i in selected_indices]
+                )
+                min_yvalue = np.min(
+                    [data_matrix[i, range_mask] for i in selected_indices]
+                )
                 if np.abs(max_yvalue) > np.abs(min_yvalue):
                     ax.plot(
                         actual_wavelength,
@@ -222,7 +238,7 @@ def plot_transient_ir_spectra(
                     )
                     ax.text(
                         actual_wavelength,
-                        max_yvalue + 0.5e-5,  # Offset for visibility
+                        max_yvalue + 0.1e-5,  # Offset for visibility
                         f"{peak:.0f} cm⁻¹",
                         fontsize=9,
                         color="black",
@@ -242,7 +258,7 @@ def plot_transient_ir_spectra(
                     )
                     ax.text(
                         actual_wavelength,
-                        min_yvalue,
+                        min_yvalue - 0.1e-5,  # Offset for visibility
                         f"{peak:.0f} cm⁻¹",
                         fontsize=9,
                         color="black",
@@ -250,10 +266,12 @@ def plot_transient_ir_spectra(
                         va="top",
                     )
 
-    ax.set_xlabel("Wavelength (cm⁻¹)", fontsize=12)
-    ax.set_ylabel("ΔOD", fontsize=12)
-    ax.set_title("Transient IR Spectra at Selected Times", fontsize=14)
-    ax.legend(fontsize=10)
+    ax.set_xlabel("Wavelength (cm⁻¹)")
+    ax.set_ylabel("ΔOD")
+    ax.text(0.05, 0.95, "(a)", fontsize=16, ha="left", va="top", transform=ax.transAxes)
+    ax.legend(bbox_to_anchor=(-0.1, 1.25), loc="upper left", ncol=4)
+
+    # ax.legend(loc="upper right")
     ax.grid(True, alpha=0.3)
 
     if wavelength_range:
@@ -342,11 +360,11 @@ def plot_transient_ir_spectra(
             color=colors_kinetic[i],
         )
 
-    ax.set_xlabel("Time Delay (ps)", fontsize=12)
-    ax.set_ylabel("Normalized ΔOD", fontsize=12)
-    ax.set_title("Normalized Kinetic Traces", fontsize=14)
-    ax.set_xscale("symlog")  # Use symlog to handle negative times
-    ax.legend(fontsize=10)
+    ax.set_xlabel("Time Delay (ps)")
+    ax.set_ylabel("Normalized ΔOD")
+    ax.set_xscale("log")  # Use symlog to handle negative times
+    ax.text(0.05, 0.95, "(d)", fontsize=16, ha="left", va="top", transform=ax.transAxes)
+
     ax.grid(True, alpha=0.3)
     ax.axhline(y=0, color="black", linestyle="--", alpha=0.5)
 
@@ -365,11 +383,15 @@ def plot_transient_ir_spectra(
             color=colors_kinetic[i],
         )
 
-    ax.set_xlabel("Time Delay (ps)", fontsize=12)
-    ax.set_ylabel("ΔOD", fontsize=12)
-    ax.set_title("Raw Kinetic Traces", fontsize=14)
-    ax.set_xscale("symlog")  # Use symlog to handle negative times
-    # ax.legend(fontsize=10)
+    ax.set_xlabel("Time Delay (ps)")
+    ax.set_ylabel("ΔOD")
+    ax.set_xscale("log")  # Use symlog to handle negative times
+    ax.text(0.05, 0.95, "(b)", fontsize=16, ha="left", va="top", transform=ax.transAxes)
+
+    # ax.legend()
+    ax.legend(bbox_to_anchor=(-0.2, 1.25), loc="upper left", ncol=4)
+
+
     ax.grid(True, alpha=0.3)
     ax.axhline(y=0, color="black", linestyle="--", alpha=0.5)
 
@@ -387,12 +409,11 @@ def plot_transient_ir_spectra(
 
     # Plot every few spectra with offset for clarity
     offset_step = 0.5
-    plot_indices = np.linspace(0, len(time_delays) - 1, 10, dtype=int)
 
     # Prepare CSV data for spectral evolution
     evolution_csv_data = {"Wavelength_cm_inv": wavelengths}
 
-    for i, idx in enumerate(plot_indices):
+    for i, idx in enumerate(selected_indices):
         evolution_csv_data[f"Normalized_Spectrum_at_{time_delays[idx]:.1f}_ps"] = (
             normalized_data[idx, :]
         )
@@ -407,6 +428,7 @@ def plot_transient_ir_spectra(
             label=f"{time_delays[idx]:.1f} ps",
             linewidth=1.5,
             alpha=0.8,
+            color=colors[idx],
         )
 
     save_panel_data_to_csv(
@@ -416,10 +438,11 @@ def plot_transient_ir_spectra(
         csv_folder=output_folder,
     )
 
-    ax.set_xlabel("Wavelength (cm⁻¹)", fontsize=12)
-    ax.set_ylabel("Normalized ΔOD (offset)", fontsize=12)
-    ax.set_title("Spectral Evolution (Normalized)", fontsize=14)
-    ax.legend(fontsize=9, bbox_to_anchor=(1.05, 1), loc="upper left")
+    ax.set_xlabel("Wavelength (cm⁻¹)")
+    ax.set_ylabel("Normalized ΔOD (offset)")
+    # ax.set_title("Spectral Evolution (Normalized)")
+    ax.text(0.05, 0.95, "(c)", fontsize=16, ha="left", va="top", transform=ax.transAxes)
+
     ax.grid(True, alpha=0.3)
 
     if wavelength_range:
@@ -514,10 +537,10 @@ def plot_specific_analysis(
         csv_folder=output_folder,
     )
 
-    ax.set_xlabel("Wavelength (cm⁻¹)", fontsize=12)
-    ax.set_ylabel("ΔOD", fontsize=12)
-    ax.set_title("Early Time Dynamics (≤ 1 ps)", fontsize=14)
-    ax.legend(fontsize=9)
+    ax.set_xlabel("Wavelength (cm⁻¹)")
+    ax.set_ylabel("ΔOD")
+    ax.set_title("Early Time Dynamics (≤ 1 ps)")
+    ax.legend()
     ax.grid(True, alpha=0.3)
 
     # Plot 2: Ground state bleach region (around 1400 cm-1)

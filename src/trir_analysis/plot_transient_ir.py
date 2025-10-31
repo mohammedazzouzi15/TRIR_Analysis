@@ -36,6 +36,17 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import os
 
+# Set global font sizes for all plots
+plt.rcParams.update({
+    'font.size': 14,           # Default text size
+    'axes.labelsize': 16,      # Axis labels
+    'axes.titlesize': 18,      # Subplot titles
+    'xtick.labelsize': 14,     # X-axis tick labels
+    'ytick.labelsize': 14,     # Y-axis tick labels
+    'legend.fontsize': 12,     # Legend text
+    'figure.titlesize': 20     # Figure title
+})
+
 
 def save_panel_data_to_csv(data_dict, figure_name, panel_title, csv_folder="figure_data_csv"):
     """
@@ -257,7 +268,7 @@ def plot_transient_ir_spectra(
                         actual_wavelength,
                         min_yvalue,
                         f"{peak:.0f} cm⁻¹",
-                        fontsize=9,
+                        fontsize=12,
                         color="black",
                         ha="center",
                         va="top",

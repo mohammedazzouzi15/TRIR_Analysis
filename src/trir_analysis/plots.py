@@ -2,6 +2,17 @@ import numpy as np
 import matplotlib.pyplot as plt
 import os
 
+# Set global font sizes for all plots
+plt.rcParams.update({
+    'font.size': 14,           # Default text size
+    'axes.labelsize': 16,      # Axis labels
+    'axes.titlesize': 18,      # Subplot titles
+    'xtick.labelsize': 14,     # X-axis tick labels
+    'ytick.labelsize': 14,     # Y-axis tick labels
+    'legend.fontsize': 12,     # Legend text
+    'figure.titlesize': 20     # Figure title
+})
+
 
 def plot_kinetic_comparison(
     time_delays,
@@ -185,8 +196,8 @@ def plot_kinetic_comparison(
         # Adjust legend positioning based on whether state contributions are shown
         if state_contributions is not None:
             ax.legend(
-                loc="best", fontsize=8, ncol=2
-            )  # Smaller font, 2 columns for more lines
+                loc="best", fontsize=12, ncol=2
+            )  # 2 columns for more lines
         else:
             ax.legend()
 
@@ -207,7 +218,7 @@ def plot_kinetic_comparison(
             f"k₂={model_params['k2']:.4f}, k₃={model_params['k3']:.4f}\n"
             f" τ₋₁={1 / model_params['k_1']:.1f}, "
             f"τ₂={1 / model_params['k2']:.1f}, τ₃={1 / model_params['k3']:.1f}",
-            fontsize=10,
+            fontsize=14,
             bbox=dict(boxstyle="round", facecolor="wheat", alpha=0.8),
         )
 

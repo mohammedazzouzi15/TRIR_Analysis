@@ -86,8 +86,8 @@ class AnalysisConfig:
                 "k3": 1 / 20,
                 "k_2": 1 / 860,
             }
-            if os.path.exists(self.file_path):
-                self.fixed_rates = {"k_1": k_1, "k2": k2, "k3": k3, "k_2": k_2}
+        if os.path.exists(self.file_path):
+            self.fixed_rates = {"k_1": k_1, "k2": k2, "k3": k3, "k_2": k_2}
         self.rate_bounds = {
             "k_1": (1 / 10000, 1 / 100),
             "k2": (1 / 100, 10),

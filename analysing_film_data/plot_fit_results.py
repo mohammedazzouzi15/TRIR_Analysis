@@ -23,10 +23,10 @@ def main(file_path):
         y=" chi_squared",
         xscales=[(100, 10000), (1, 100), (1, 200), (100, 10000)],
         xlabel=[
-            "S1->GS time constant (s)",
-            "S1->P time constant (s)",
-            "P->S1 time constant (s)",
-            "P->GS time constant (s)",
+            "S1->GS time constant (ps)",
+            "S1->P time constant (ps)",
+            "P->S1 time constant (ps)",
+            "P->GS time constant (ps)",
         ],
         chi_thresholds=[min(data[" chi_squared"]) * 1.05, 20],
     )
